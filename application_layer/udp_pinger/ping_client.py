@@ -15,13 +15,16 @@ clientSocket = socket(AF_INET, SOCK_DGRAM)
 # connect the socket, think of it as connecting the cable to the address location
 try:
     clientSocket.connect((IPADDR, PORTNUM))
+    clientSocket.settimeout(1)
 
     # send packets
     for i in range(0, N_TO_SEND):
         clientSocket.send(PACKETDATA)
-        print("packet sent")
-        response = clientSocket.recv(1024)
-        print("response: ", response)
+        try:
+            response = clientSocket.recv(1024)
+            print(f"response {i}")
+        except timeout:
+            print(f"packet {i} lost")
 
 except OSError as e:
     print(f"Socket error: {e}")
