@@ -1,0 +1,13 @@
+IP addresses have 32 bits
+
+There's a thing called CIDR prefix, which tells us the host bits
+
+so 1.1.1.0/27 would mean 32 (IP is 32) minus 27, which means host bits = 5 bits.
+
+each part of the IP address separated by a "." is called an octet
+
+on the broadcast ip, all host bits are 1
+
+for our example, 1.1.1.00000000, converting the last byte to binary
+
+since our example uses 5 bits for the host, we'd get 1.1.1.00011111, which back to decimal is 1.1.1.31
